@@ -8,6 +8,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+KR:wght@400;700&family=Noto+Sans+SC:wght@400;700&family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
     <style>
+        * {
+            box-sizing: border-box;
+        }
         html, body {
             width: 100%;
             height: 100%;
@@ -17,21 +20,50 @@
             background-color: #121212;
             color: #ffffff;
             font-family: 'Noto Sans', 'Noto Sans JP', 'Noto Sans SC', 'Noto Sans KR', 'Noto Color Emoji', system-ui, -apple-system, sans-serif;
-            padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
             overscroll-behavior: none;
         }
         #root {
             width: 100%;
             height: 100%;
+            padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
             -webkit-user-select: none;
             user-select: none;
             touch-action: pan-x pan-y;
             overflow: hidden;
         }
+        #error-log {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #121212;
+            color: #ff5555;
+            padding: 20px;
+            font-family: monospace;
+            font-size: 14px;
+            white-space: pre-wrap;
+            overflow: auto;
+            display: none;
+            z-index: 99999;
+        }
     </style>
 </head>
 <body>
 <div id="root"></div>
+<div id="error-log"></div>
+<script>
+    window.addEventListener('error', function(event) {
+        var errLog = document.getElementById('error-log');
+        errLog.style.display = 'block';
+        errLog.textContent += 'JS Error: ' + event.message + ' at ' + event.filename + ':' + event.lineno + '\n';
+    });
+    window.addEventListener('unhandledrejection', function(event) {
+        var errLog = document.getElementById('error-log');
+        errLog.style.display = 'block';
+        errLog.textContent += 'Promise Rejection: ' + event.reason + '\n';
+    });
+</script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@v5/dist/tesseract.min.js"></script>
 <script type="module" src="app.js"></script>
 </body>
