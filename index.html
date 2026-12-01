@@ -18,13 +18,15 @@
             color: #ffffff;
             font-family: 'Noto Sans', 'Noto Sans JP', 'Noto Sans SC', 'Noto Sans KR', 'Noto Color Emoji', system-ui, -apple-system, sans-serif;
             padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+            overscroll-behavior: none;
         }
         #root {
             width: 100%;
             height: 100%;
             -webkit-user-select: none;
             user-select: none;
-            touch-action: manipulation;
+            touch-action: pan-x pan-y;
+            overflow: hidden;
         }
     </style>
 </head>
